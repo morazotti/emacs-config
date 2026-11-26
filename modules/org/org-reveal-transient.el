@@ -272,6 +272,156 @@ Elementos com o mesmo data-id em slides vizinhos são animados juntos."
     :reader my/org-reveal--read-easing)]
   [("RET" my/org-reveal-auto-animate-element-apply)])
 
+;;;; Classes de slide
+;; Classe do slide: atributo class em :REVEAL_EXTRA_ATTR: do heading.
+;; Classe padrão: keyword #+REVEAL_DEFAULT_SLIDE_CLASS (nossa, não do
+;; org-re-reveal), aplicada na exportação aos headings sem class.  Para um
+;; slide ficar sem a classe padrão, use class="" (opção "(nenhuma)").
+;; As classes oferecidas vêm do CSS em uso: seletores `section.CLASSE' e
+;; `.slide-background.CLASSE' dos arquivos de #+REVEAL_EXTRA_CSS (inclusive
+;; os de #+SETUPFILE), relativos ao diretório do .org; URLs são ignoradas.
+
+(defconst my/org-reveal-default-class-keyword "REVEAL_DEFAULT_SLIDE_CLASS"
+  "Keyword com a classe padrão dos slides.")
+
+(defconst my/org-reveal--internal-classes
+  '("present" "past" "future" "stack" "has-dark-background" "has-light-background")
+  "Classes que o próprio reveal.js põe nos slides.")
+
+(defconst my/org-reveal--no-class "(nenhuma)"
+  "Opção de menu que grava class=\"\" (sem a classe padrão).")
+
+(defun my/org-reveal--keyword-value (keyword)
+  "Último valor de KEYWORD no buffer (inclusive #+SETUPFILE), ou nil."
+  (car (last (cdr (assoc keyword (org-collect-keywords (list keyword)))))))
+
+(defun my/org-reveal--default-class ()
+  "Classe padrão dos slides, ou nil."
+  (let ((class (string-trim (or (my/org-reveal--keyword-value
+                                 my/org-reveal-default-class-keyword)
+                                ""))))
+    (unless (string-empty-p class) class)))
+
+(defun my/org-reveal--css-files ()
+  "Arquivos CSS locais de #+REVEAL_EXTRA_CSS que existem."
+  (let (files)
+    (dolist (value (cdr (assoc "REVEAL_EXTRA_CSS"
+                               (org-collect-keywords '("REVEAL_EXTRA_CSS")))))
+      (dolist (path (split-string value))
+        (unless (string-match-p "\\`[a-z]+:" path)
+          (let ((file (expand-file-name path)))
+            (when (file-readable-p file)
+              (push file files))))))
+    (nreverse files)))
+
+(defun my/org-reveal--css-classes ()
+  "Classes de slide definidas no CSS em uso, na ordem em que aparecem."
+  (let ((files (my/org-reveal--css-files))
+        classes)
+    (with-temp-buffer
+      (dolist (file files)
+        (erase-buffer)
+        (insert-file-contents file)
+        (goto-char (point-min))
+        (while (re-search-forward "/\\*\\(?:.\\|\n\\)*?\\*/" nil t)
+          (replace-match ""))
+        (goto-char (point-min))
+        (while (re-search-forward
+                "\\(?:\\`\\|[^-_[:alnum:]]\\)\\(?:section\\|\\.slide-background\\)\\(\\(?:\\.[-_[:alnum:]]+\\)+\\)"
+                nil t)
+          (dolist (class (split-string (match-string 1) "\\." t))
+            (unless (member class my/org-reveal--internal-classes)
+              (push class classes))))))
+    (delete-dups (nreverse classes))))
+
+(defun my/org-reveal--slide-class ()
+  "Valor de class em :REVEAL_EXTRA_ATTR: do heading atual, ou nil."
+  (cadr (assoc "class" (my/org-reveal--parse-attrs
+                        (or (org-entry-get nil "REVEAL_EXTRA_ATTR") "")))))
+
+(defun my/org-reveal-set-class (class)
+  "Define a classe do slide atual em :REVEAL_EXTRA_ATTR: como CLASS.
+CLASS nil remove o atributo (o slide volta à classe padrão); \"\" grava
+class=\"\" (sem classe).  Os outros atributos são preservados."
+  (interactive
+   (progn
+     (my/org-reveal--require-heading)
+     (let* ((default (my/org-reveal--default-class))
+            (current (my/org-reveal--slide-class))
+            (choice (completing-read
+                     (format "Classe do slide [atual: %s] (vazio: %s): "
+                             (cond ((null current) "padrão")
+                                   ((string-empty-p current) "nenhuma")
+                                   (t current))
+                             (if default (format "padrão, %s" default) "nenhuma"))
+                     (append (my/org-reveal--css-classes)
+                             (and default (list my/org-reveal--no-class))))))
+       (list (cond ((string-empty-p choice) nil)
+                   ((equal choice my/org-reveal--no-class) "")
+                   (t choice))))))
+  (my/org-reveal--require-heading)
+  (let* ((others (seq-remove (lambda (a) (equal (car a) "class"))
+                             (my/org-reveal--parse-attrs
+                              (or (org-entry-get nil "REVEAL_EXTRA_ATTR") ""))))
+         (attrs (append (mapcar #'caddr others)
+                        (and class (list (format "class=\"%s\"" class))))))
+    (if attrs
+        (org-entry-put nil "REVEAL_EXTRA_ATTR" (string-join attrs " "))
+      (org-entry-delete nil "REVEAL_EXTRA_ATTR"))))
+
+(defun my/org-reveal-set-default-class (class)
+  "Grava #+REVEAL_DEFAULT_SLIDE_CLASS: CLASS no buffer; vazio remove a linha.
+A linha nova vai depois do último keyword do cabeçalho, para valer sobre
+um valor vindo de #+SETUPFILE."
+  (interactive
+   (list (completing-read
+          (format "Classe padrão [atual: %s] (vazio remove): "
+                  (or (my/org-reveal--default-class) "nenhuma"))
+          (my/org-reveal--css-classes))))
+  (let ((case-fold-search t)
+        (line (format "#+%s: %s" my/org-reveal-default-class-keyword class)))
+    (save-excursion
+      (goto-char (point-min))
+      (cond
+       ((re-search-forward (format "^[ \t]*#\\+%s:.*$"
+                                   (regexp-quote my/org-reveal-default-class-keyword))
+                           nil t)
+        (if (string-empty-p class)
+            (delete-region (line-beginning-position)
+                           (min (point-max) (line-beginning-position 2)))
+          (replace-match line t t)))
+       ((not (string-empty-p class))
+        (let ((limit (save-excursion
+                       (if (re-search-forward org-outline-regexp-bol nil t)
+                           (match-beginning 0)
+                         (point-max))))
+              (pos (point-min)))
+          (while (re-search-forward "^[ \t]*#\\+[^ \t\n]+:.*$" limit t)
+            (setq pos (line-beginning-position 2)))
+          (goto-char pos)
+          (unless (bolp) (insert "\n"))
+          (insert line "\n")))))))
+
+(defun my/org-reveal--apply-default-class (backend)
+  "Na exportação por BACKEND (re-reveal), põe a classe padrão nos headings.
+Só altera headings sem class; um heading sem :REVEAL_EXTRA_ATTR: parte do
+#+REVEAL_EXTRA_ATTR global, que o org-re-reveal usaria no lugar dele.
+Roda na cópia do buffer que o exportador cria."
+  (when-let* (((org-export-derived-backend-p backend 're-reveal))
+              (class (my/org-reveal--default-class)))
+    (let ((global (my/org-reveal--keyword-value "REVEAL_EXTRA_ATTR")))
+      (dolist (marker (org-map-entries #'point-marker))
+        (goto-char marker)
+        (let ((attr (string-trim (or (org-entry-get nil "REVEAL_EXTRA_ATTR")
+                                     global ""))))
+          (unless (assoc "class" (my/org-reveal--parse-attrs attr))
+            (org-entry-put nil "REVEAL_EXTRA_ATTR"
+                           (string-trim (format "%s class=\"%s\"" attr class)))))
+        (set-marker marker nil)))))
+
+(add-hook 'org-export-before-processing-functions
+          #'my/org-reveal--apply-default-class)
+
 (transient-define-prefix my/org-reveal-transient ()
   "Opções do org-re-reveal (tema Quanta)."
   [["Exportar"
@@ -282,6 +432,8 @@ Elementos com o mesmo data-id em slides vizinhos são animados juntos."
    ["Slide (heading atual)"
     ("b" "Fundo" my/org-reveal-set-background)
     ("t" "Transição" my/org-reveal-set-transition)
+    ("c" "Classe" my/org-reveal-set-class)
+    ("C" "Classe padrão (todos)" my/org-reveal-set-default-class)
     ("a" "Auto-animate do slide…" my/org-reveal-auto-animate)]
    ["Inserir"
     ("n" "Notas do apresentador" my/org-reveal-insert-notes)
