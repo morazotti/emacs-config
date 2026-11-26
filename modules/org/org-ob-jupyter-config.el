@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package jupyter
   :straight
   (:host github

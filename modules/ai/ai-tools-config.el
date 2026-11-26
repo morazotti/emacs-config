@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package ragmacs
    :straight (:host github :repo "positron-solutions/ragmacs":branch "master")
    :after gptel)

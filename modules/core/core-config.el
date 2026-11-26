@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'core-packages-config)
 (require 'core-variables-config)
 (require 'core-utils-config)

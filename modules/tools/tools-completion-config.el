@@ -1,4 +1,4 @@
-;; corfu para auto-complete
+;; corfu para auto-complete  -*- lexical-binding: t; -*-
 (use-package corfu
   :init (global-corfu-mode))
 

@@ -1,4 +1,4 @@
-;; Alinhamento visual (em pixels) de tabelas Org, considerando previews
+;; Alinhamento visual (em pixels) de tabelas Org, considerando previews  -*- lexical-binding: t; -*-
 ;; de LaTeX (overlays com `display' de imagem).
 (use-package valign
   :ensure t

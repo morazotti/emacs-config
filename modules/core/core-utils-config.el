@@ -1,4 +1,4 @@
-;; Ibuffer
+;; Ibuffer  -*- lexical-binding: t; -*-
 (use-package ibuffer
     :bind  ("C-x C-b" . ibuffer)
     :config (setq ibuffer-saved-filter-groups

@@ -1,4 +1,4 @@
-;; org-export hook: if I have compiled the file once this session
+;; org-export hook: if I have compiled the file once this session  -*- lexical-binding: t; -*-
 ;; it must redo it async each save
 (defun my/org-export-and-set-async-hook ()
   (interactive)

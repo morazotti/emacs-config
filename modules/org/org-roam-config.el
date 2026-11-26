@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package org-roam
     :straight (:host github :repo "org-roam/org-roam" :branch "main")
     :hook (emacs-startup . org-roam-db-autosync-mode)

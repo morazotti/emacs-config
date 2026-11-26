@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (resnippets-define
  "math-mode"
  '(:mode (LaTeX-mode org-mode)

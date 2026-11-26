@@ -1,4 +1,4 @@
-;; I'll try to replace display-ansi-colors by this.
+;; I'll try to replace display-ansi-colors by this.  -*- lexical-binding: t; -*-
 (defun my/org-babel-display-ansi-colors ()
   "Aplica cores ANSI apenas na região de resultados do último bloco Babel."
   (when-let ((result-begin (org-babel-where-is-src-block-result)))

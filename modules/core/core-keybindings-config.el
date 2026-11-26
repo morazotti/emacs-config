@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defun my/duplicate-line ()
   (interactive)
   (let ((line (buffer-substring (line-beginning-position) (line-end-position))))

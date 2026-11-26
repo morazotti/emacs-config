@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defun display-ansi-colors ()
   (ansi-color-apply-on-region (point-min) (point-max)))
 

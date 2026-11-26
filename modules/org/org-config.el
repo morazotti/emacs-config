@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'org-core-config)
 (require 'org-ui-config)
 (require 'org-table-config)

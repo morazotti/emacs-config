@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defvar my/org-custom-keywords-alist
   '(("REFERENCE_TITLE" . my/org-inject-reference-title-action)
     ("PAGEBREAK" . my/org-inject-page-break-action))

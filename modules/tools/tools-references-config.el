@@ -1,4 +1,4 @@
-;; i'm used to using ~org-ref~, but I'm going to migrate to ~citar~. 
+;; i'm used to using ~org-ref~, but I'm going to migrate to ~citar~.  -*- lexical-binding: t; -*- 
 ;; the old config is going to be here
 
 ;; (use-package org-ref

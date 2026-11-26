@@ -1,4 +1,4 @@
-;; packages.el
+;; packages.el  -*- lexical-binding: t; -*-
 ;; bootstrap straight.el
 (defvar bootstrap-version)
 (let ((bootstrap-file

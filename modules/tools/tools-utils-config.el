@@ -1,4 +1,4 @@
-;; box instead of dedicated buffer
+;; box instead of dedicated buffer  -*- lexical-binding: t; -*-
 (use-package posframe)
 (use-package eldoc-box)
 

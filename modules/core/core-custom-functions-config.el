@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defun my/define-repeat-map (name bindings)
   "Cria um repeat-map dinamicamente sem quebrar o compilador."
   (let ((map-name (intern (format "my/%s-repeat-map" name)))

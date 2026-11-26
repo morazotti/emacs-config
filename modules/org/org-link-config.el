@@ -1,4 +1,4 @@
-;; use subfigs in LaTeX export
+;; use subfigs in LaTeX export  -*- lexical-binding: t; -*-
 
 ;;  #+name: fig_name
 ;;  #+attr_latex: :options \centering

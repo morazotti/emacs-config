@@ -1,4 +1,4 @@
-;; auctex enhances usability in latex
+;; auctex enhances usability in latex  -*- lexical-binding: t; -*-
 (use-package auctex
   :init (require 'latex)
   :bind (:map LaTeX-mode-map

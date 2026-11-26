@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'org-ob-jupyter-config)
 
 (defvar my/org-latex-babel-lang-list

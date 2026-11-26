@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'langs-utils-config)
 (require 'langs-latex-config)
 (require 'langs-python-config)

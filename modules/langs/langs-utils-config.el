@@ -1,4 +1,4 @@
-;; better parenthesis
+;; better parenthesis  -*- lexical-binding: t; -*-
 (use-package smartparens
   :hook ((prog-mode org-mode latex-mode C-mode julia-mode python-mode) . smartparens-mode))
 

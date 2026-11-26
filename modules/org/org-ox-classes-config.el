@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (with-eval-after-load 'ox-latex
   (add-to-list 'org-latex-classes
                '("MyTest"  ; O nome que você vai usar no #+LATEX_CLASS

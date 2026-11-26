@@ -1,4 +1,4 @@
-;; code thanks to Karthink
+;; code thanks to Karthink  -*- lexical-binding: t; -*-
 (defun my/next-reference-or-label (_arg)
     (interactive "p")
     (let* ((prop))

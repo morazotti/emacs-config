@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defconst home (expand-file-name "~"))
 (setq-default abbrev-mode t)
 (setq my/library-directory (file-name-concat home "Dropbox" "my_library/")

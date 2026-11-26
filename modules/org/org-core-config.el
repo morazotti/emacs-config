@@ -1,4 +1,4 @@
-;; autoload org package
+;; autoload org package  -*- lexical-binding: t; -*-
 (defun my/org-generate-version-file ()
   "Generate org-version.el for straight.el build process."
   (require 'lisp-mnt)

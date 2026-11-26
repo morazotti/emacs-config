@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (gptel-make-preset 'code
   :description "Optimized for programming tasks; follows the current buffer's major mode/language."
   :backend "Gemini"

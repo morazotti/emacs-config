@@ -1,4 +1,4 @@
-;; gptel
+;; gptel  -*- lexical-binding: t; -*-
 (use-package gptel
   :init
   ;; Avoid eager evaluation during byte-compilation (and before straight has

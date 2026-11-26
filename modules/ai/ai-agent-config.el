@@ -1,3 +1,6 @@
+;; -*- lexical-binding: t; -*-
+(require 'ai-agent-omp-config)
+
 (use-package agent-shell
   :ensure t
   :config

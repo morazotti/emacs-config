@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package python-mode
     :mode ("\\.py\\'" . python-mode)
     :interpreter ("python" . python-mode))

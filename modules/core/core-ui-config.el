@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (setq global-hl-line-mode t
       visual-bell t
       show-paren-mode t)

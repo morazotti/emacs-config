@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (setq org-default-notes-file (concat org-directory "/notes.org"))
 (setq org-agenda-files (list (concat org-directory "/tasks.org")
 			     (concat org-directory "/work.org")
