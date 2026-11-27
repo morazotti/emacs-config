@@ -27,11 +27,12 @@
   (setq org-export-filter-special-block-functions (list 'my/org-latex-centering-filter)))
 
 (use-package org-re-reveal)
+(require 'org-reveal-steps)
 
 ;; templates de apresentação: submódulos git em templates/, montados em
 ;; cada apresentação como submódulo (M-x my/presentation-new)
 (defvar my/presentation-templates-dir
-  (expand-file-name "templates" user-emacs-directory)
+   (expand-file-name "templates" user-emacs-directory)
   "Diretório com os templates de apresentação (submódulos git).")
 
 (defvar my/presentation-templates

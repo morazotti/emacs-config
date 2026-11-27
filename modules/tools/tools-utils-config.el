@@ -53,9 +53,19 @@
 	 :map dired-mode-map
 	      ("C-c C-c" . casual-dired-tmenu)))
 
+;; gridwin - smart split frames
+(use-package gridwin
+  :straight (:host github :repo "morazotti/gridwin.el" :branch "master")
+  :bind-keymap ("C-c w" . gridwin-command-map)
+  :custom
+  (gridwin-master-fraction 0.6)
+  (gridwin-aspect-ratio 1.0)
+  :init
+  (repeat-mode 1))
+
 ;; harpoon
 (use-package harpoon
-  :bind
+   :bind
   ("C-M-s-p" . harpoon-go-to-1)
   ("C-M-s-f" . harpoon-go-to-2)
   ("C-M-s-w" . harpoon-go-to-3)

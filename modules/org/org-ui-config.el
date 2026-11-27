@@ -68,24 +68,30 @@ revealed region via `font-lock-flush` so that the markers are hidden again."
     ('html  "#+MACRO: color @@html:<font color=\"$1\">$2</font>@@\n")
     (_ (error "Invalid backend: %S" backend))))
 
-(defun my/org--color-macro-render (backend color &optional mapping)
+(defconst my/org-html-color-mapping
+  '(("forest green" . "LightGreen"))
+  "Cores de `my/latex-colors-alist' trocadas na saída HTML.")
+
+(defun my/org--html-color (color)
+  "COLOR de `my/latex-colors-alist' como cor HTML/CSS."
+  (let ((raw-color (or (cdr (assoc-string color my/org-html-color-mapping t))
+                       color)))
+    (if (stringp raw-color)
+        (replace-regexp-in-string
+         "\\b\\([[:alpha:]]\\)"
+         (lambda (m) (upcase m))
+         (downcase raw-color)
+         nil nil 1)
+      raw-color)))
+
+(defun my/org--color-macro-render (backend color)
   (pcase backend
     ('latex
      (if (and (stringp color) (string-prefix-p "#" color))
          (format "\\textcolor[HTML]{%s}{$1}" (substring color 1))
        (format "\\textcolor{%s}{$1}" color)))
     ('html
-     (let* ((raw-color (or (and mapping (cdr (assoc-string color mapping t)))
-                           color))
-            (html-color
-             (if (stringp raw-color)
-                 (replace-regexp-in-string
-                  "\\b\\([[:alpha:]]\\)"
-                  (lambda (m) (upcase m))
-                  (downcase raw-color)
-                  nil nil 1)
-               raw-color)))
-       (format "@@html:<font color=\"%s\">$1</font>@@" html-color)))
+     (format "@@html:<font color=\"%s\">$1</font>@@" (my/org--html-color color)))
     (_ (error "Invalid backend: %S" backend))))
 
 (defun my/update-colors-org-file (backend)
@@ -95,17 +101,36 @@ revealed region via `font-lock-flush` so that the markers are hidden again."
                           ('latex "macros/latex-colors.org")
                           ('html  "macros/colors.org")
                           (_ (error "Invalid backend: %S" backend))))
-         (file-path (expand-file-name relative-path user-emacs-directory))
-         (mapping (pcase backend
-                    ('html '(("forest green" . "LightGreen")))
-                    (_ nil))))
+         (file-path (expand-file-name relative-path user-emacs-directory)))
     (with-temp-file file-path
       (insert (my/org--color-macro-header backend))
       (dolist (entry my/latex-colors-alist)
         (let* ((name (car entry))
                (color (cdr entry))
-               (body (my/org--color-macro-render backend color mapping)))
+               (body (my/org--color-macro-render backend color)))
           (insert (format "#+MACRO: %s %s\n" name body)))))))
+
+(defun my/org-reveal--katex-color-css (backend)
+  "Na exportação por BACKEND (re-reveal), cores de `my/latex-colors-alist' no KaTeX.
+Insere na cópia do buffer, antes do primeiro heading, um #+HTML_HEAD com
+`.katex [data-cor=\"NOME\"]' para cada cor, usado por \\idc{id}{NOME}{...}
+(macro KaTeX do tema Quanta).  O alist é lido a cada exportação."
+  (when (and (org-export-derived-backend-p backend 're-reveal)
+             (bound-and-true-p my/latex-colors-alist))
+    (save-excursion
+      (goto-char (point-min))
+      (if (re-search-forward org-outline-regexp-bol nil t)
+          (goto-char (match-beginning 0))
+        (goto-char (point-max))
+        (unless (bolp) (insert "\n")))
+      (insert "#+HTML_HEAD: <style>"
+              (mapconcat (lambda (entry)
+                           (format ".katex [data-cor=\"%s\"] { color: %s; }"
+                                   (car entry) (my/org--html-color (cdr entry))))
+                         my/latex-colors-alist " ")
+              "</style>\n"))))
+
+(add-hook 'org-export-before-processing-functions #'my/org-reveal--katex-color-css)
 
 (defun my/update-latex-colors-org-file ()
   (interactive)
