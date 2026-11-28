@@ -13,6 +13,9 @@
 ;;
 ;; #+ATTR_..., #+CAPTION and #+NAME lines right above a marked line
 ;; follow the same destination as that line.
+;;
+;; The specification is separated by whitespace (`texto <2>') or written
+;; right after closing math or a link: `\]<2>', `\)<2>', `$<2>', `]]<2>'.
 
 (require 'org)
 (require 'ox)
@@ -21,8 +24,9 @@
   "Tag that enables the expansion of a slide into steps.")
 
 (defconst org-reveal-steps--spec-re
-  "[ \t]+<\\([0-9]+\\)\\(-\\)?\\([0-9]+\\)?>[ \t]*$"
-  "Step specification at the end of the line: <n>, <n-> or <n-m>.")
+  "\\(?:[ \t]+\\|\\(\\\\[])]\\|]]\\|\\$\\)\\)<\\([0-9]+\\)\\(-\\)?\\([0-9]+\\)?>[ \t]*$"
+  "Step specification at the end of the line: <n>, <n-> or <n-m>.
+Group 1 is the closing delimiter it is glued to, kept on removal.")
 
 (defconst org-reveal-steps--affiliated-re
   "^[ \t]*#\\+\\(ATTR_[^:]*\\|CAPTION\\|NAME\\):"
@@ -32,10 +36,10 @@
   "Return (START . END) of the specification in LINE, or nil.
 END is nil when the specification is open-ended (<n->)."
   (when (string-match org-reveal-steps--spec-re line)
-    (let ((a (string-to-number (match-string 1 line))))
-      (cons a (cond ((match-string 3 line)
-                     (string-to-number (match-string 3 line)))
-                    ((match-string 2 line) nil)
+    (let ((a (string-to-number (match-string 2 line))))
+      (cons a (cond ((match-string 4 line)
+                     (string-to-number (match-string 4 line)))
+                    ((match-string 3 line) nil)
                     (t a))))))
 
 (defun org-reveal-steps--visible-p (spec k)
@@ -61,7 +65,7 @@ END is nil when the specification is open-ended (<n->)."
           (when (org-reveal-steps--visible-p spec k)
             (setq out (append pending out))
             (push (if spec (replace-regexp-in-string
-                            org-reveal-steps--spec-re "" l)
+                            org-reveal-steps--spec-re "\\1" l)
                     l)
                   out))
           (setq pending nil))))
@@ -73,7 +77,9 @@ END is nil when the specification is open-ended (<n->)."
   (org-back-to-heading t)
   (org-set-tags (remove org-reveal-steps-tag (org-get-tags nil t)))
   (let ((attr (or (org-entry-get nil "REVEAL_EXTRA_ATTR") "")))
-    (unless (string-match-p "data-auto-animate" attr)
+    ;; Só o atributo inteiro conta: data-auto-animate-id e -restart não o
+    ;; ativam por si.
+    (unless (string-match-p "\\(?:\\`\\|[[:space:]]\\)data-auto-animate\\(?:[[:space:]=]\\|\\'\\)" attr)
       (org-entry-put nil "REVEAL_EXTRA_ATTR"
                      (string-trim (concat attr " data-auto-animate")))))
   (let ((id (org-entry-get nil "CUSTOM_ID")))

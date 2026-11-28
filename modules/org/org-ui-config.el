@@ -114,7 +114,7 @@ revealed region via `font-lock-flush` so that the markers are hidden again."
   "Na exportação por BACKEND (re-reveal), cores de `my/latex-colors-alist' no KaTeX.
 Insere na cópia do buffer, antes do primeiro heading, um #+HTML_HEAD com
 `.katex [data-cor=\"NOME\"]' para cada cor, usado por \\idc{id}{NOME}{...}
-(macro KaTeX do tema Quanta).  O alist é lido a cada exportação."
+(macro KaTeX do módulo reveal-anima).  O alist é lido a cada exportação."
   (when (and (org-export-derived-backend-p backend 're-reveal)
              (bound-and-true-p my/latex-colors-alist))
     (save-excursion

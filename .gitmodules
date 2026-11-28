@@ -4,3 +4,6 @@
 [submodule "templates/reveal-quanta"]
 	path = templates/reveal-quanta
 	url = git@github.com:morazotti/quanta-ufscar-reveal-presentation.git
+[submodule "templates/reveal-anima"]
+	path = templates/reveal-anima
+	url = git@github.com:morazotti/reveal-anima.git

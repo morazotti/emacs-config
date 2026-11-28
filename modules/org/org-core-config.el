@@ -73,7 +73,9 @@
      ("bgcolor" "gray!15")
      ("breaklines" "true")))
 
-  (org-latex-pdf-process '("latexmk -synctex=1 -shell-escape  -interaction=nonstopmode -pdf -f -8bit %f"))
+  ;; -outdir=%o: o PDF vai para o diretório do .tex (no Babel, um temporário),
+  ;; não para o diretório atual do Emacs.
+  (org-latex-pdf-process '("latexmk -synctex=1 -shell-escape  -interaction=nonstopmode -pdf -f -8bit -outdir=%o %f"))
   (org-latex-prefer-user-labels t)
   (org-format-latex-options
    '(:foreground default
