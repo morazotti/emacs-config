@@ -13,6 +13,8 @@
  ("cnc" '("\\cancel{" (resnippets-cursor) "\\}" ) :priority 1)
  ("ck" '("\\check{" (resnippets-cursor) "\\}") :priority 1)
  ("exp" "\\exp")
+ ("id" "\\mathbb{I}" :priority 1)
+ ("\\id" "\id" :priority 10)
  ("\\([a-zA-Z\\]+\\)hat" '("\\hat{" 1 "}"))
  ("\\([a-zA-Z\\]+\\)bar" '("\\bar{" 1 "}"))
  ("\\([a-zA-Z\\]+\\)dot" '("\\dot{" 1 "}"))

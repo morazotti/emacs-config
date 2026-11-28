@@ -425,8 +425,8 @@ Roda na cópia do buffer que o exportador cria."
 (transient-define-prefix my/org-reveal-transient ()
   "Opções do org-re-reveal (tema Quanta)."
   [["Exportar"
-    ("R" "HTML" org-re-reveal-export-to-html)
-    ("B" "HTML e abrir" org-re-reveal-export-to-html-and-browse)
+    ("v" "HTML" org-re-reveal-export-to-html)
+    ("b" "HTML e abrir" org-re-reveal-export-to-html-and-browse)
     ("S" "Subárvore atual" org-re-reveal-export-current-subtree)
     ("N" "Nova apresentação" my/presentation-new)]
    ["Slide (heading atual)"

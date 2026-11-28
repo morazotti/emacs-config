@@ -9,7 +9,9 @@
 ;;
 ;; Lines without a specification appear in every step.  On export to
 ;; reveal, the slide is copied once per step, each copy gets
-;; data-auto-animate, and the .org file is left untouched.
+;; data-auto-animate, copies after the first get
+;; data-visibility="uncounted" (so the slide number, total and
+;; progress count the slide once), and the .org file is left untouched.
 ;;
 ;; #+ATTR_..., #+CAPTION and #+NAME lines right above a marked line
 ;; follow the same destination as that line.
@@ -80,8 +82,12 @@ END is nil when the specification is open-ended (<n->)."
     ;; Só o atributo inteiro conta: data-auto-animate-id e -restart não o
     ;; ativam por si.
     (unless (string-match-p "\\(?:\\`\\|[[:space:]]\\)data-auto-animate\\(?:[[:space:]=]\\|\\'\\)" attr)
-      (org-entry-put nil "REVEAL_EXTRA_ATTR"
-                     (string-trim (concat attr " data-auto-animate")))))
+      (setq attr (concat attr " data-auto-animate")))
+    ;; Do 2º passo em diante o slide fica fora da numeração e do progresso.
+    (when (and (> k 1)
+               (not (string-match-p "\\(?:\\`\\|[[:space:]]\\)data-visibility\\(?:[[:space:]=]\\|\\'\\)" attr)))
+      (setq attr (concat attr " data-visibility=\"uncounted\"")))
+    (org-entry-put nil "REVEAL_EXTRA_ATTR" (string-trim attr)))
   (let ((id (org-entry-get nil "CUSTOM_ID")))
     (when (and id (> k 1))
       (org-entry-put nil "CUSTOM_ID" (format "%s-%d" id k)))))
