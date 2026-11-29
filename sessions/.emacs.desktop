@@ -1,0 +1,139 @@
+;; -*- mode: emacs-lisp; lexical-binding:t; coding: utf-8-emacs; -*-
+;; --------------------------------------------------------------------------
+;; Desktop File for Emacs
+;; --------------------------------------------------------------------------
+;; Created Sun Nov 29 09:55:42 2026
+;; Desktop file format version 208
+;; Emacs version 32.0.50
+
+;; Global section:
+(setq desktop-saved-frameset [frameset 1 (1795956942003655914 . 1000000000) (desktop . "208") "nicolas@Golgotha" nil nil ((((minibuffer . t) (undecorated) (override-redirect) (font . "-PfEd-Monaco for Powerline-regular-normal-normal-*-16-*-*-*-*-0-iso10646-1") (border-width . 0) (internal-border-width . 0) (child-frame-border-width) (right-divider-width . 0) (bottom-divider-width . 0) (vertical-scroll-bars) (horizontal-scroll-bars) (foreground-color . "#4c4f69") (background-color . "#eff1f5") (mouse-color . "black") (border-color . "#9ca0b0") (screen-gamma) (line-spacing . 0) (left-fringe . 10) (right-fringe . 10) (no-special-glyphs) (scroll-bar-foreground) (scroll-bar-background) (menu-bar-lines . 0) (tab-bar-lines . 1) (tool-bar-lines . 0) (title) (wait-for-wm . t) (tool-bar-position . top) (inhibit-double-buffering) (icon-type . t) (auto-raise) (auto-lower) (cursor-type . box) (scroll-bar-width . 16) (scroll-bar-height . 16) (alpha) (alpha-background) (borders-respect-alpha-background) (no-focus-on-map) (no-accept-focus) (fullscreen . maximized) (visibility . t) (skip-taskbar) (z-group) (display-type . color) (background-mode . light) (cursor-color . "#d20f39") (font-parameter) (sticky) (environment) (last-focus-update) (tabs (tab (name . "paper.org") (explicit-name) (time . 1795956230.6956143) (ws ((min-height . 8) (min-width . 20) (min-height-ignore . 6) (min-width-ignore . 8) (min-height-safe . 2) (min-width-safe . 4) (min-pixel-height . 136) (min-pixel-width . 200) (min-pixel-height-ignore . 102) (min-pixel-width-ignore . 80) (min-pixel-height-safe . 34) (min-pixel-width-safe . 40)) hc (pixel-width . 1920) (pixel-height . 974) (total-width . 192) (total-height . 57) (normal-height . 1.0) (normal-width . 1.0) (combination-limit . t) (leaf (pixel-width . 1340) (pixel-height . 974) (total-width . 134) (total-height . 57) (normal-height . 1.0) (normal-width . 0.6979166666666667) (parameters (context "main.org" (front-context-string . "r que resolver s") (rear-context-string . "(Kx = f\\)\n\n** Po"))) (buffer "main.org" (selected) (hscroll . 0) (fringes 10 10 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 661) (start . 171)) (prev-buffers ("*scratch*" 1 72) ("workshop-quanta-202611" 1 391))) (vc (last . t) (pixel-width . 580) (pixel-height . 974) (total-width . 58) (total-height . 57) (normal-height . 1.0) (normal-width . 0.3020833333333333) (combination-limit) (leaf (pixel-width . 580) (pixel-height . 493) (total-width . 58) (total-height . 29) (normal-height . 0.5061601642710472) (normal-width . 1.0) (parameters (context "paper.org" (front-context-string . "_CLASS: article\n") (rear-context-string . "^:{} H:4\n#+LATEX"))) (buffer "paper.org" (selected . t) (hscroll . 0) (fringes 10 10 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 293) (start . 1)) (prev-buffers ("main.org" 655 1316))) (leaf (last . t) (pixel-width . 580) (pixel-height . 481) (total-width . 58) (total-height . 28) (normal-height . 0.4938398357289528) (normal-width . 1.0) (parameters (context "apresentacao.org" (front-context-string . "\n* Mensagem cent") (rear-context-string . "er ditos assim.\n"))) (buffer "apresentacao.org" (selected) (hscroll . 0) (fringes 10 10 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 429) (start . 353)) (prev-buffers ("paper.org" 1 222)))))) (tab (name . "OMP Agent @ temp-ylEw80") (explicit-name) (time . 1795956900.9739568) (ws ((min-height . 7) (min-width . 10) (min-height-ignore . 7) (min-width-ignore . 4) (min-height-safe . 1) (min-width-safe . 2) (min-pixel-height . 119) (min-pixel-width . 100) (min-pixel-height-ignore . 119) (min-pixel-width-ignore . 40) (min-pixel-height-safe . 17) (min-pixel-width-safe . 20)) leaf (pixel-width . 1920) (pixel-height . 974) (total-width . 192) (total-height . 57) (normal-height . 1.0) (normal-width . 1.0) (parameters (context)) (buffer "OMP Agent @ temp-ylEw80" (selected . t) (hscroll . 0) (fringes 10 10 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 19740) (start . 18481)) (prev-buffers ("OMP Agent @ emacs" 24892 27276) ("reveal-quanta" 1 104) ("main.org" 171 661)))) (current-tab (name . "2026-11-26-19-24-20.md") (explicit-name))) (frameset--id . "7980-5A4B-C467-3494") (frameset--mini t . t) (powerline-cache) (icon-name) (unsplittable) (display . "wayland-1") (explicit-name) (modeline . t) (frameset-buffer-list "main.org" "apresentacao.org" "paper.org") (gridwin-master-fraction . 0.7000000000000001) (gridwin-layout . master) (left . 0) (top . 0) (width . 190) (height . 58) (buffer-list "2026-11-26-19-24-20.md" "2026-11-26-19-31-53.md" "QUBOBoxSolver_wrapper.py" "main.org" "apresentacao.org" "paper.org")) ((min-height . 4) (min-width . 10) (min-height-ignore . 3) (min-width-ignore . 4) (min-height-safe . 1) (min-width-safe . 2) (min-pixel-height . 68) (min-pixel-width . 100) (min-pixel-height-ignore . 51) (min-pixel-width-ignore . 40) (min-pixel-height-safe . 17) (min-pixel-width-safe . 20)) leaf (pixel-width . 1920) (pixel-height . 974) (total-width . 192) (total-height . 57) (normal-height . 1.0) (normal-width . 1.0) (parameters (context)) (buffer "2026-11-26-19-24-20.md" (selected . t) (hscroll . 0) (fringes 10 10 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 133461) (start . 132215)) (prev-buffers ("transcripts" 1 1451) ("2026-11-26-19-31-53.md" 1 133) ("OMP Agent @ AnalogQuantumFEM" 15367 16670) ("QUBOBoxSolver_wrapper.py" 1 564) ("AnalogQuantumFEM" 1 1573) ("magit: AnalogQuantumFEM" 1 90))))])
+(setq desktop-missing-file-warning nil)
+(setq tags-file-name nil)
+(setq tags-table-list nil)
+(setq search-ring nil)
+(setq regexp-search-ring nil)
+(setq register-alist nil)
+(setq file-name-history '("~/repos/AnalogQuantumFEM/.agent-shell/transcripts/" "~/repos/papers/solving-beam-dwave/AnalogQuantumFEM/" "~/Projects/ufscar/pania/AnalogQuantumFEM/.agent-shell/transcripts/2026-11-26-19-31-53.md" "~/Projects/ufscar/pania/AnalogQuantumFEM/" "~/repos/AnalogQuantumFEM/" "~/repos/dotfiles/emacs/templates/reveal-quanta/" "~/.config/emacs/sessions/" "~/repos/dotfiles/emacs/sessions/" "~/repos/papers/solving-beam-dwave/apresentacao.org" "~/repos/papers/solving-beam-dwave/paper.org" "~/repos/presentations/workshop-quanta-202611/" "~/Documents/roam/20260824084837-acompanhamento_quanta_ai_de.org" "~/repos/dotfiles/emacs/bookmarks" "~/.config/emacs/bookmarks" "~/repos/clojure-learning/exercism/clojure/change/src/change.clj" "~/repos/clojure-learning/exercism/clojure/knapsack/src/knapsack.clj" "~/repos/clojure-learning/exercism/clojure/change/test/change_test.clj" "~/repos/clojure-learning/exercism/clojure/change/README.md" "~/repos/dotfiles/emacs/modules/ai/ai-config.el" "~/repos/dotfiles/emacs/modules/ai/ai-agent-omp-config.el" "~/repos/dotfiles/emacs/modules/ai/ai-agent-config.el" "~/repos/dotfiles/emacs/modules/ai/agent-shell-subagent.el" "~/repos/dotfiles/emacs/init.el" "~/.config/emacs/init.el" "~/repos/clojure-learning/exercism/clojure/knapsack/test/knapsack_test.clj" "~/Documents/roam/20261124192501-grupo_de_virtudes_piedade.org" "~/Dropbox/USP/Doutorado/diario_de_bordo/README.org" "~/Documents/roam/20260108165543-grupo_de_virtudes_esperanca.org" "~/Documents/org/tasks.org" "~/Documents/roam/20261124192501-grupo_de_virtudes_piedade.pdf" "~/Documents/roam/20240213092030-virtudes.org" "~/.local/share/elfeed/index" "~/repos/clojure-learning/exercism/clojure/knapsack/README.md" "~/repos/clojure-learning/exercism/clojure/atbash-cipher/src/atbash_cipher.clj" "~/repos/clojure-learning/exercism/clojure/atbash-cipher/test/atbash_cipher_test.clj"))
+
+;; Buffer section -- buffers listed in same order as in buffer list:
+(desktop-create-buffer 208
+  "/home/nicolas/repos/AnalogQuantumFEM/.agent-shell/transcripts/2026-11-26-19-24-20.md"
+  "2026-11-26-19-24-20.md"
+  'markdown-mode
+  '(eldoc-mode font-lock-mode jinx-mode subword-mode evil-local-mode evil-mc-mode ligature-mode diff-hl-mode corfu-mode yas-minor-mode)
+  133461
+  '(133461 nil)
+  nil
+  nil
+  '((tab-width . 4) (buffer-display-time 1795956122936954209 . 1000000000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/home/nicolas/repos/papers/solving-beam-dwave/paper.org"
+  "paper.org"
+  'org-mode
+  '(font-lock-mode auto-revert-mode eldoc-mode jinx-mode org-indent-mode org-latex-preview-mode visual-line-mode mixed-pitch-mode TeX-fold-mode jupyter-org-interaction-mode org-modern-mode buffer-face-mode org-cdlatex-mode smartparens-mode rainbow-delimiters-mode resnippets-mode subword-mode evil-local-mode evil-mc-mode ligature-mode diff-hl-mode corfu-mode yas-minor-mode)
+  293
+  '(231 nil)
+  nil
+  nil
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 1795956225594709016 . 1000000000) (buffer-file-coding-system . undecided-unix) (truncate-lines))
+  '((mark-ring (231))))
+
+(desktop-create-buffer 208
+  "/home/nicolas/repos/presentations/workshop-quanta-202611/main.org"
+  "main.org"
+  'org-mode
+  '(auto-revert-mode font-lock-mode valign-mode resnippets-mode rainbow-delimiters-mode smartparens-mode org-cdlatex-mode buffer-face-mode org-modern-mode jupyter-org-interaction-mode TeX-fold-mode mixed-pitch-mode cursor-sensor-mode visual-line-mode org-latex-preview-mode org-indent-mode jinx-mode eldoc-mode subword-mode evil-local-mode evil-mc-mode ligature-mode diff-hl-mode corfu-mode yas-minor-mode)
+  661
+  '(661 nil)
+  nil
+  nil
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 1795956225594708924 . 1000000000) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((mark-ring (703 18410 900 1119 1119))))
+
+(desktop-create-buffer 208
+  nil
+  "transcripts"
+  'dired-mode
+  '(font-lock-mode subword-mode evil-local-mode evil-mc-mode ligature-mode yas-minor-mode all-the-icons-dired-mode dired-hide-details-mode diff-hl-dired-mode pdf-occur-dired-minor-mode)
+  1451
+  '(1451 nil)
+  t
+  '("/home/nicolas/repos/AnalogQuantumFEM/.agent-shell/transcripts/")
+  '((buffer-display-time 1795956110406984391 . 1000000000))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/home/nicolas/Projects/ufscar/pania/AnalogQuantumFEM/.agent-shell/transcripts/2026-11-26-19-31-53.md"
+  "2026-11-26-19-31-53.md"
+  'markdown-mode
+  '(eldoc-mode font-lock-mode jinx-mode subword-mode evil-local-mode evil-mc-mode ligature-mode diff-hl-mode corfu-mode yas-minor-mode)
+  133
+  '(133 nil)
+  nil
+  nil
+  '((tab-width . 4) (buffer-display-time 1795956102160584996 . 1000000000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode))
+  '((mark-ring (133 123870 976))))
+
+(desktop-create-buffer 208
+  "/home/nicolas/Projects/ufscar/pania/AnalogQuantumFEM/QUBOBoxSolver_wrapper.py"
+  "QUBOBoxSolver_wrapper.py"
+  'python-ts-mode
+  '(annotate-mode eldoc-mode font-lock-mode jinx-mode display-line-numbers-mode cursor-sensor-mode org-snitch-link-mode hs-minor-mode smartparens-mode rainbow-delimiters-mode subword-mode evil-local-mode evil-mc-mode ligature-mode diff-hl-mode corfu-mode yas-minor-mode auto-revert-mode)
+  564
+  '(565 nil)
+  nil
+  nil
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 1795956041270743587 . 1000000000) (buffer-file-coding-system . utf-8-unix))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "AnalogQuantumFEM"
+  'dired-mode
+  '(font-lock-mode subword-mode evil-local-mode evil-mc-mode ligature-mode yas-minor-mode all-the-icons-dired-mode dired-hide-details-mode diff-hl-dired-mode pdf-occur-dired-minor-mode)
+  1573
+  '(1573 nil)
+  t
+  '("/home/nicolas/Projects/ufscar/pania/AnalogQuantumFEM/")
+  '((buffer-display-time 1795956000815873322 . 1000000000))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "reveal-quanta"
+  'dired-mode
+  '(font-lock-mode subword-mode evil-local-mode evil-mc-mode ligature-mode yas-minor-mode all-the-icons-dired-mode dired-hide-details-mode diff-hl-dired-mode pdf-occur-dired-minor-mode)
+  104
+  '(nil nil)
+  t
+  '("/home/nicolas/repos/dotfiles/emacs/templates/reveal-quanta/")
+  '((buffer-display-time 1795955843774940183 . 1000000000))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/home/nicolas/repos/papers/solving-beam-dwave/apresentacao.org"
+  "apresentacao.org"
+  'org-mode
+  '(font-lock-mode eldoc-mode jinx-mode org-indent-mode org-latex-preview-mode visual-line-mode cursor-sensor-mode mixed-pitch-mode TeX-fold-mode valign-mode jupyter-org-interaction-mode org-modern-mode buffer-face-mode org-cdlatex-mode smartparens-mode rainbow-delimiters-mode resnippets-mode subword-mode evil-local-mode evil-mc-mode ligature-mode diff-hl-mode corfu-mode yas-minor-mode)
+  429
+  '(nil nil)
+  nil
+  nil
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 1795956225594709039 . 1000000000) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "workshop-quanta-202611"
+  'dired-mode
+  '(font-lock-mode subword-mode evil-local-mode evil-mc-mode ligature-mode yas-minor-mode all-the-icons-dired-mode dired-hide-details-mode diff-hl-dired-mode pdf-occur-dired-minor-mode)
+  391
+  '(391 nil)
+  t
+  '("/home/nicolas/repos/presentations/workshop-quanta-202611/")
+  '((buffer-display-time 1795955554204019356 . 1000000000))
+  '((mark-ring (441 340 340 556))))
+
