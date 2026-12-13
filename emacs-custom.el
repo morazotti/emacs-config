@@ -376,6 +376,10 @@
  '(org-safe-remote-resources '("\\`\\[\\[file:early-init\\.el]]\\'"))
  '(org-startup-with-latex-preview t)
  '(org-use-sub-superscripts nil)
+ '(package-vc-selected-packages
+   '((agent-workspace :url
+		      "https://github.com/smyrgeorge/agent-workspace")
+     (agent-ui :url "https://github.com/smyrgeorge/agent-ui")))
  '(project-switch-commands
    '((project-find-file "Find file" nil)
      (project-find-regexp "Find regexp" nil)

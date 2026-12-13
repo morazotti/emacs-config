@@ -28,6 +28,11 @@
      'eval '(and (fboundp 'gptel-mode) (gptel-mode 1)))))
 
 (add-hook 'gptel-save-state-hook #'my/gptel-mode-auto)
+(add-hook 'gptel-post-response-functions
+          (lambda (beg end)
+            (when (derived-mode-p 'org-mode)
+              ;; Renderiza os fragmentos LaTeX recém-gerados na região
+              (org-latex-preview '(4)))))
 
 (use-package gptel-commit
   :straight (:host github :repo "lakkiy/gptel-commit")

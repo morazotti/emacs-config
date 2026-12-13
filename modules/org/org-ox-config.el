@@ -27,6 +27,11 @@
   (setq org-export-filter-special-block-functions (list 'my/org-latex-centering-filter)))
 
 (use-package org-re-reveal)
+;; Rodapés numerados por slide: com `t' (padrão) a referência recebe o número
+;; global e a definição o local, e os passos de :passos: (cópias do mesmo
+;; slide) mostram 1, 2, 3... enquanto a nota diz 1.  Exige também
+;; `org-footnote-section' nil, definida no próprio .org (Local Variables).
+(setq org-re-reveal-footnotes-use-user-labels nil)
 (require 'org-reveal-steps)
 
 ;; templates de apresentação: submódulos git em templates/, montados em

@@ -27,7 +27,11 @@
 
   (setq agent-shell-preferred-agent-config
         (agent-shell-anthropic-make-claude-code-config))
-  
+
+  ;; Ao restaurar uma sessão, mostra o histórico completo no buffer (precisa
+  ;; de `session/load' no agente; senão cai em `minimal'/`first-last').
+  (setq agent-shell-session-restore-verbosity 'full)
+
   (setq agent-shell-google-authentication
         (agent-shell-google-make-authentication
          :api-key (lambda () (auth-source-pass-get 'secret "google-api-key"))))
@@ -62,5 +66,24 @@
               ("C-c RET" . shell-maker-submit)
               ("C-c C-k" . agent-shell-interrupt)))
 
+(straight-use-package
+ '(agent-ui :host github :repo "smyrgeorge/agent-ui"
+            :files (:defaults "bin" "skills" "assets")))
+
+(straight-use-package
+ '(agent-workspace :host github :repo "smyrgeorge/agent-workspace"
+                   :files (:defaults "bin" "starters")))
+
+(require 'agent-workspace)
+(server-start)            ; bin/agent-workspace reaches Emacs through it
+(agent-workspace-mode 1)
+(with-eval-after-load 'agent-shell
+  (define-key agent-shell-mode-map (kbd "C-c w") agent-workspace-session-map))
+
+(use-package agent-shell-tramp
+  :straight (:host github :repo "junyi-hou/agent-shell-tramp" :branch "main")
+  :after agent-shell
+  :config
+  (agent-shell-tramp-mode 1))
 
 (provide 'ai-agent-config)

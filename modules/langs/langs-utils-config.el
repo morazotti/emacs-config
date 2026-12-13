@@ -11,7 +11,7 @@
 ;; mise
 ;; helps with binaries installed with mise
 (use-package mise
-  :config (mise-mode))
+  :config (global-mise-mode))
 
 ;; snippets
 ;; actually, I'm checking tempel, and it looks good.

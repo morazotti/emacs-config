@@ -56,7 +56,7 @@
 ;; gridwin - smart split frames
 (use-package gridwin
   :straight (:host github :repo "morazotti/gridwin.el" :branch "master")
-  :bind-keymap ("C-c w" . gridwin-command-map)
+  :bind-keymap ("C-c g" . gridwin-command-map)
   :custom
   (gridwin-master-fraction 0.6)
   (gridwin-aspect-ratio 1.0)
@@ -140,6 +140,9 @@
   ;; Fallback para terminal (usa a margem quando a fringe não estiver disponível)
   (unless (display-graphic-p)
     (diff-hl-margin-mode 1)))
+
+(use-package diff-review
+  :straight (:host github :repo "xiaoxinghu/diff-review" :branch "main"))
 
 ;; blamer
 (use-package blamer
